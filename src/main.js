@@ -147,6 +147,14 @@ function setMode(m) {
 }
 go('road');
 setMode(3);
+// keep the player's place if the page reloads with a new version
+const hot = window.claude?.hot;
+const restore = (d) => {
+  if (!d?.p) return;
+  Object.assign(player, d.p); yaw = d.yaw; pitch = d.pitch; setMode(d.mode); document.getElementById('intro').hidden = true;
+};
+hot?.snapshot?.(() => ({ p: { x: player.x, y: player.y, z: player.z }, yaw, pitch, mode }));
+if (hot?.ready) hot.ready(restore); else restore(hot?.data);
 
 // ───── input ─────
 const keys = new Set();
