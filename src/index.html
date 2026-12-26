@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Our House – 3D Walkthrough</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#8fb0d4;font:14px/1.45 system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .panel{position:fixed;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+  button{font:inherit;color:#fff;background:rgba(20,24,30,.62);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:7px 11px;cursor:pointer}
+  button.on{background:#d8622f;border-color:#f0a070}
+  #views{top:calc(8px + env(safe-area-inset-top));right:8px;justify-content:flex-end;max-width:62%}
+  #spots{bottom:calc(8px + env(safe-area-inset-bottom));left:8px;right:80px}
+  #room{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;max-width:34%;background:rgba(20,24,30,.62);padding:7px 11px;border-radius:8px;z-index:2}
+  #jump{position:fixed;right:10px;bottom:calc(60px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;z-index:2}
+  #stick{display:none;position:fixed;width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none;z-index:1}
+  #knob{position:absolute;left:33px;top:33px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.6)}
+  #intro{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,14,20,.55);z-index:3;padding:16px}
+  #intro[hidden]{display:none}
+  #intro div{background:#171b22;border-radius:14px;padding:20px 22px;max-width:430px;max-height:100%;overflow:auto}
+  #intro h1{margin:0 0 8px;font-size:19px}
+  #intro p{margin:8px 0;color:#cfd5de}
+  #start{background:#d8622f;width:100%;padding:11px;margin-top:8px}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="room"></div>
+<div class="panel" id="views">
+  <button data-mode="1">1st</button><button data-mode="2">2nd</button><button data-mode="3">3rd</button>
+  <button id="photo">Photo view</button><button id="furn">Furniture</button>
+</div>
+<div class="panel" id="spots">
+  <button data-go="road">Front</button><button data-go="gate">Side door</button><button data-go="g">Ground</button>
+  <button data-go="1">1st floor</button><button data-go="2">2nd floor</button><button data-go="3">Roof</button>
+</div>
+<button id="jump">Jump</button>
+<div id="stick"><div id="knob"></div></div>
+<div id="intro"><div>
+  <h1>Our house – walkthrough</h1>
+  <p><b>Phone:</b> drag on the left side to walk, drag on the right side to look around.</p>
+  <p><b>Computer:</b> WASD to walk, mouse to look (click the scene), Shift to run, Space to jump, V to switch view, P photo view, F furniture, R reset.</p>
+  <p>Go in up the front stair and through the arch, or through the green side door to reach the inside stair.</p>
+  <p>The outside follows the site photos. The interior layout and furniture are invented placeholders.</p>
+  <button id="start">Start exploring</button>
+</div></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
